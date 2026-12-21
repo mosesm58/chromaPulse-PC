@@ -135,7 +135,7 @@ export const RoomSimulator: React.FC<RoomSimulatorProps> = ({
                     <div className="w-2 h-2 rounded-full bg-amber-500/80" />
                     <div className="w-2 h-2 rounded-full bg-emerald-500/80" />
                   </div>
-                  <span>LOTUS_STUDIO.app</span>
+                  <span>CHROMA_STUDIO.app</span>
                 </div>
 
                 <div className="text-center my-auto">

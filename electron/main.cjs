@@ -112,11 +112,14 @@ ipcMain.handle('ambilight:stop', () => {
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   // Grant Bluetooth chooser access from the app window when requested.
-  session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => {
-    callback(['bluetooth', 'media', 'audioCapture'].includes(permission));
+  // Only the app's own bundled pages (file://) may use these permissions.
+  const allowedPermissions = ['bluetooth', 'media', 'audioCapture'];
+  const isAppUrl = (url) => typeof url === 'string' && (url.startsWith('file://') || url.startsWith('http://localhost:3000'));
+  session.defaultSession.setPermissionRequestHandler((wc, permission, callback) => {
+    callback(allowedPermissions.includes(permission) && isAppUrl(wc.getURL()));
   });
-  session.defaultSession.setPermissionCheckHandler((_wc, permission) => {
-    return ['bluetooth', 'media', 'audioCapture'].includes(permission);
+  session.defaultSession.setPermissionCheckHandler((wc, permission, requestingOrigin) => {
+    return allowedPermissions.includes(permission) && isAppUrl(wc ? wc.getURL() : requestingOrigin);
   });
   // Windows loopback audio must be explicitly provided by Electron's
   // display-media handler; getDisplayMedia({audio:true}) alone is insufficient.
@@ -143,6 +146,9 @@ app.whenReady().then(() => {
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false }
   });
   mainWindow = win;
+  // Never navigate away from the bundled app or open extra windows.
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event, url) => { if (!isAppUrl(url)) event.preventDefault(); });
   const trayIconPath = app.isPackaged
     ? path.join(process.resourcesPath, 'icon.ico')
     : path.join(__dirname, '..', 'build', 'icon.ico');

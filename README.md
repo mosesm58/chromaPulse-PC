@@ -1,4 +1,4 @@
-# Lotus Lantern PC — Smart LED Studio
+# Chroma Pulse — Smart LED Studio
 
 An offline-capable local controller for smart RGB/RGBW LED strips. The app does not use Gemini, cloud APIs, or API keys. Demo audio is generated locally; music and microphone reactivity are processed in the browser.
 

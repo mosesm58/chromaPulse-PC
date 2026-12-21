@@ -1,7 +1,7 @@
 {
   "name": "chroma-pulse",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
@@ -10,7 +10,8 @@
     "desktop:package": "npm run build && electron-builder --win=nsis --x64",
     "preview": "vite preview",
     "clean": "node -e \"for (const p of ['dist']) require('node:fs').rmSync(p, { recursive: true, force: true })\"",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "desktop:package:linux": "npm run build && electron-builder --linux AppImage --x64"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -40,23 +41,49 @@
   "build": {
     "appId": "com.lotuslantern.pc",
     "productName": "Chroma Pulse",
-    "directories": { "output": "release", "buildResources": "build" },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
     "files": [
       "dist/**/*",
       "electron/**/*",
       "package.json"
     ],
     "extraResources": [
-      { "from": "build/icon.ico", "to": "icon.ico" }
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
     ],
-    "win": { "target": ["nsis"], "icon": "build/icon.ico" },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "ChromaPulse-Setup-${version}.${ext}",
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "public/icon.svg",
+      "category": "Utility",
+      "artifactName": "ChromaPulse-${version}-linux-x64.${ext}"
     }
   },
   "allowScripts": {
     "electron": true,
     "esbuild": true
-  }
+  },
+  "description": "Desktop controller for Bluetooth RGB LED strips",
+  "author": {
+    "name": "Moses",
+    "email": "designarc.dev@gmail.com"
+  },
+  "homepage": "https://github.com/mosesm58/chromaPulse-PC"
 }

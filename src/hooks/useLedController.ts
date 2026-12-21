@@ -13,7 +13,7 @@ const INITIAL_DEVICES: LedDevice[] = [
     type: 'strip',
     hardwareType: 'whole-strip',
     ledCount: 150,
-    isOnline: true,
+    isOnline: false,
     power: true,
     color: { r: 99, g: 102, b: 241 }, // Indigo glow
     brightness: 90,
@@ -29,7 +29,7 @@ const INITIAL_DEVICES: LedDevice[] = [
     type: 'bar',
     hardwareType: 'whole-strip',
     ledCount: 72,
-    isOnline: true,
+    isOnline: false,
     power: true,
     color: { r: 6, g: 182, b: 212 }, // Cyan glow
     brightness: 85,
@@ -45,7 +45,7 @@ const INITIAL_DEVICES: LedDevice[] = [
     type: 'strip',
     hardwareType: 'whole-strip',
     ledCount: 300,
-    isOnline: true,
+    isOnline: false,
     power: true,
     color: { r: 168, g: 85, b: 247 }, // Purple ambient
     brightness: 70,
@@ -184,7 +184,6 @@ export function useLedController() {
               }
             }
             if (!result || cancelled) return;
-            if (cancelled) return;
             const restored: LedDevice = {
               ...(saved || {
                 id: `ble-${bluetoothDevice.id}`,
@@ -193,7 +192,7 @@ export function useLedController() {
                 type: 'strip',
                 hardwareType: 'whole-strip',
                 ledCount: 150,
-                isOnline: true,
+                isOnline: false,
                 power: true,
                 color: current.find((device) => device.id === activeDeviceId)?.color || { r: 255, g: 255, b: 255 },
                 brightness: 100,

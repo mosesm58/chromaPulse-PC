@@ -1,7 +1,7 @@
 @echo off
-title Lotus Lantern PC - Local Runner
+title Chroma Pulse - Local Runner
 echo ========================================================
-echo   Lotus Lantern PC - Smart LED Studio (Local Desktop)
+echo   Chroma Pulse - Smart LED Studio (Local Desktop)
 echo ========================================================
 echo.
 
@@ -22,7 +22,7 @@ if not exist "node_modules\" (
     call npm install
 )
 
-echo [INFO] Starting Lotus Lantern PC local dev server...
+echo [INFO] Starting Chroma Pulse local dev server...
 start "" "http://localhost:3000"
 call npm run dev
 

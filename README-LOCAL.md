@@ -1,4 +1,4 @@
-# Lotus Lantern PC — Smart LED Studio
+# Chroma Pulse — Smart LED Studio
 
 A modern minimalist desktop controller clone of Lotus Lantern for smart RGB/RGBW LED light strips, dynamic lighting styles, ambient music sync, timers, and multi-device Bluetooth management.
 

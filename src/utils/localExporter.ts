@@ -12,7 +12,7 @@ export function downloadStandaloneOfflineHtml() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lotus Lantern PC (Offline Standalone)</title>
+  <title>Chroma Pulse (Offline Standalone)</title>
   <style>
     body { font: 14px system-ui, sans-serif; background-color: #0b0d13; color: #f1f5f9; user-select: none; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -38,7 +38,7 @@ export function downloadStandaloneOfflineHtml() {
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-bold text-lg">🪷</div>
       <div>
-        <h1 class="text-lg font-bold tracking-tight text-white">Lotus Lantern PC (Offline Standalone Edition)</h1>
+        <h1 class="text-lg font-bold tracking-tight text-white">Chroma Pulse (Offline Standalone Edition)</h1>
         <p class="text-xs text-slate-400">Direct Local LED Controller with Audio Spectrum & Battlestation Simulation</p>
       </div>
     </div>
@@ -98,7 +98,7 @@ export function downloadStandaloneOfflineHtml() {
       <div id="simGlow" class="absolute inset-0 pointer-events-none transition-all duration-200" style="background: radial-gradient(ellipse at 50% 50%, #6366f1aa 0%, transparent 70%);"></div>
       <div class="relative z-10 w-80 h-36 bg-[#0e111a] border-2 border-slate-700 rounded-xl p-3 flex flex-col justify-between shadow-2xl">
         <div class="text-[10px] font-mono text-slate-400 flex justify-between">
-          <span>LOTUS_OFFLINE.exe</span>
+          <span>CHROMA_OFFLINE.exe</span>
           <span id="simStatus" class="text-indigo-400">ONLINE</span>
         </div>
         <div class="text-center font-mono text-sm font-bold text-white" id="simTitle">#6366F1</div>
@@ -232,7 +232,7 @@ export function downloadStandaloneOfflineHtml() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'LotusLanternPC-Standalone.html';
+  a.download = 'ChromaPulse-Standalone.html';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -249,9 +249,9 @@ export async function downloadCompleteProjectZip() {
   zip.file(
     'run-locally.bat',
     `@echo off
-title Lotus Lantern PC - Local Runner
+title Chroma Pulse - Local Runner
 echo ========================================================
-echo   Lotus Lantern PC - Smart LED Studio (Local Desktop)
+echo   Chroma Pulse - Smart LED Studio (Local Desktop)
 echo ========================================================
 echo.
 
@@ -268,7 +268,7 @@ if not exist "node_modules\\" (
     call npm install
 )
 
-echo [INFO] Starting Lotus Lantern PC local dev server...
+echo [INFO] Starting Chroma Pulse local dev server...
 start "" "http://localhost:3000"
 call npm run dev
 pause
@@ -278,7 +278,7 @@ pause
   zip.file(
     'run-locally.sh',
     `#!/bin/bash
-echo "Starting Lotus Lantern PC..."
+echo "Starting Chroma Pulse..."
 if ! command -v node &> /dev/null; then
     echo "Node.js not found. Please install Node.js."
     exit 1
@@ -292,7 +292,7 @@ npm run dev
 
   zip.file(
     'README.md',
-    `# Lotus Lantern PC - Smart LED Studio
+    `# Chroma Pulse - Smart LED Studio
 
 ## Running Locally:
 1. Double-click \`run-locally.bat\` (Windows) or execute \`./run-locally.sh\` (Mac/Linux).
@@ -309,7 +309,7 @@ npm run dev
     'package.json',
     JSON.stringify(
       {
-        name: 'lotus-lantern-pc',
+        name: 'chroma-pulse',
         private: true,
         version: '2.4.0',
         type: 'module',
@@ -345,7 +345,7 @@ npm run dev
   const url = URL.createObjectURL(content);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'LotusLanternPC-Source-Package.zip';
+  a.download = 'ChromaPulse-Source-Package.zip';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
